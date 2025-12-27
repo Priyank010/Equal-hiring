@@ -1,0 +1,22 @@
+{
+  "name": "xray-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "General-purpose decision tracing system",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "demo": "cd packages/demo-app && npm run demo",
+    "dashboard": "cd packages/dashboard && npm run dev"
+  },
+  "keywords": [
+    "decision-tracing",
+    "debugging",
+    "observability",
+    "multi-step-systems"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

@@ -1,0 +1,11 @@
+{
+  "buildCommand": "cd packages/dashboard && npm install && npm run build",
+  "outputDirectory": "packages/dashboard/dist",
+  "devCommand": "cd packages/dashboard && npm run dev",
+  "installCommand": "cd packages/dashboard && npm install",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
+

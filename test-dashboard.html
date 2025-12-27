@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X-Ray Dashboard - Standalone Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: #f8f9fa;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      color: #333;
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      color: #666;
+      margin-bottom: 24px;
+    }
+    
+    .controls {
+      margin-bottom: 24px;
+    }
+    
+    button {
+      background: #0066cc;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-right: 10px;
+    }
+    
+    button:hover {
+      background: #0052a3;
+    }
+    
+    .execution-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .execution-card h3 {
+      margin-bottom: 12px;
+      color: #333;
+    }
+    
+    .execution-info {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+    
+    .step-card {
+      background: #f8f9fa;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    
+    .step-card h4 {
+      color: #0066cc;
+      margin-bottom: 8px;
+    }
+    
+    .step-data {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 12px;
+      margin: 8px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+    
+    .reasoning {
+      background: #fffbf0;
+      border-left: 4px solid #ffcc00;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 4px;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: white;
+      border-radius: 8px;
+      border: 2px dashed #ddd;
+    }
+    
+    .empty-state h2 {
+      color: #666;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 X-Ray Dashboard</h1>
+    <p class="subtitle">Standalone Demo - No Build Required</p>
+    
+    <div class="controls">
+      <button onclick="runDemo()">▶ Run Demo</button>
+      <button onclick="clearExecutions()">🗑️ Clear All</button>
+      <button onclick="runAdvancedDemo()">⭐ Run Advanced Demo</button>
+    </div>
+    
+    <div id="executions"></div>
+  </div>
+
+  <script>
+    // X-Ray SDK Implementation
+    class XRay {
+      constructor(name) {
+        this.execution = {
+          id: crypto.randomUUID(),
+          name,
+          startedAt: Date.now(),
+          steps: []
+        }
+      }
+
+      step(name, data) {
+        const step = {
+          id: crypto.randomUUID(),
+          name,
+          ...data
+        }
+        this.execution.steps.push(step)
+      }
+
+      end() {
+        this.execution.finishedAt = Date.now()
+        executions.push(this.execution)
+        render()
+        return this.execution
+      }
+    }
+
+    // In-memory store
+    const executions = []
+
+    function getExecutions() {
+      return executions
+    }
+
+    // Demo functions
+    function runDemo() {
+      const xray = new XRay('competitor_selection')
+
+      xray.step('keyword_generation', {
+        input: {
+          title: 'Steel Water Bottle 32oz',
+          category: 'Sports'
+        },
+        output: {
+          keywords: ['steel bottle', 'insulated water bottle']
+        },
+        reasoning: 'Extracted material, size, and usage keywords'
+      })
+
+      xray.step('candidate_search', {
+        input: { keywords: ['steel bottle'] },
+        output: {
+          candidates: [
+            { id: 'A', price: 29.99, rating: 4.5 },
+            { id: 'B', price: 9.99, rating: 3.1 }
+          ]
+        },
+        reasoning: 'Mocked top search results'
+      })
+
+      xray.step('filter_and_select', {
+        input: { candidatesCount: 2 },
+        metadata: {
+          evaluations: [
+            { candidateId: 'A', passed: true, reason: 'Meets all criteria' },
+            { candidateId: 'B', passed: false, reason: 'Rating below 3.8' }
+          ]
+        },
+        output: { selected: 'A' },
+        reasoning: 'Selected highest-rated valid competitor'
+      })
+
+      xray.end()
+    }
+
+    function runAdvancedDemo() {
+      const xray = new XRay('fraud_detection_transaction_5678')
+
+      xray.step('load_transaction', {
+        input: { transactionId: '5678' },
+        output: {
+          amount: 450.00,
+          location: 'New York, US',
+          userId: 'user_123'
+        },
+        reasoning: 'Loaded transaction details from database'
+      })
+
+      xray.step('risk_scoring', {
+        input: { currentAmount: 450, avgAmount: 200 },
+        output: { risk_score: 0.35, risk_level: 'low' },
+        reasoning: 'Amount 2.25x average but within normal range',
+        metadata: {
+          risk_factors: {
+            amount_deviation: 0.25,
+            location_suspicious: 0.0
+          }
+        }
+      })
+
+      xray.step('decision', {
+        input: { risk_score: 0.35 },
+        output: { approved: true, requires_2fa: false },
+        reasoning: 'Risk score below 0.5 threshold - auto-approve'
+      })
+
+      xray.end()
+    }
+
+    function clearExecutions() {
+      executions.length = 0
+      render()
+    }
+
+    // Render functions
+    function render() {
+      const container = document.getElementById('executions')
+      
+      if (executions.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h2>No executions yet</h2>
+            <p>Click "Run Demo" to see X-Ray in action!</p>
+          </div>
+        `
+        return
+      }
+
+      container.innerHTML = executions.map(execution => `
+        <div class="execution-card">
+          <h3>🔍 ${execution.name}</h3>
+          <div class="execution-info">
+            <div>📝 ${execution.steps.length} steps</div>
+            <div>⏱️ Duration: ${execution.finishedAt - execution.startedAt}ms</div>
+            <div>🕐 Started: ${new Date(execution.startedAt).toLocaleString()}</div>
+            <div style="font-size: 12px; color: #999; margin-top: 8px;">ID: ${execution.id}</div>
+          </div>
+          
+          ${execution.steps.map((step, index) => `
+            <div class="step-card">
+              <h4>STEP ${index + 1}: ${step.name}</h4>
+              
+              ${step.input ? `
+                <div>
+                  <strong style="color: #0066cc;">Input:</strong>
+                  <div class="step-data">${JSON.stringify(step.input, null, 2)}</div>
+                </div>
+              ` : ''}
+              
+              ${step.output ? `
+                <div>
+                  <strong style="color: #00aa00;">Output:</strong>
+                  <div class="step-data">${JSON.stringify(step.output, null, 2)}</div>
+                </div>
+              ` : ''}
+              
+              ${step.reasoning ? `
+                <div class="reasoning">
+                  <strong style="color: #996600;">💡 Reasoning:</strong>
+                  <div>${step.reasoning}</div>
+                </div>
+              ` : ''}
+              
+              ${step.metadata ? `
+                <div>
+                  <strong style="color: #666;">Metadata:</strong>
+                  <div class="step-data">${JSON.stringify(step.metadata, null, 2)}</div>
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `).join('')
+    }
+
+    // Initial render
+    render()
+  </script>
+</body>
+</html>
+

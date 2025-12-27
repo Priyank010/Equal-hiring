@@ -1,0 +1,18 @@
+{
+  "name": "@xray/sdk",
+  "version": "1.0.0",
+  "description": "Decision tracing SDK for capturing WHY multi-step systems make decisions",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "keywords": [
+    "decision-tracing",
+    "debugging",
+    "observability"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+
